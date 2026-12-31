@@ -1,0 +1,21 @@
+[
+    {
+        "url": "https://raw.githubusercontent.com/chenqieza/M3UPlaylistPlayer-Standalone/builds/M3UPlaylistPlayer.cs3",
+        "status": 3,
+        "version": 1,
+        "name": "M3UPlaylistPlayer",
+        "internalName": "M3UPlaylistPlayer",
+        "authors": [
+            "M3U Playlist Player Community Edition"
+        ],
+        "description": "Standalone M3U/M3U8 playlist player with groups, logos, search and XMLTV guide support.",
+        "fileSize": 35010,
+        "repositoryUrl": "https://github.com/chenqieza/M3UPlaylistPlayer-Standalone",
+        "language": "en",
+        "tvTypes": [
+            "Live"
+        ],
+        "apiVersion": 1,
+        "fileHash": "sha256-7e7a2418862961f07bca46ea482d0d36e5a7d27e79bf161efdeaf6b7d9acfbe2"
+    }
+]
