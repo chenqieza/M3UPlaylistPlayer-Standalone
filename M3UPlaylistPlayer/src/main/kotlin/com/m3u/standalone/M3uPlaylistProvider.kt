@@ -48,7 +48,11 @@ class M3uPlaylistProvider(
     override suspend fun search(query: String): List<SearchResponse> {
         if (query.isBlank()) return emptyList()
         return loadDocument().channels
-            .filter { it.name.contains(query, ignoreCase = true) || it.group.contains(query, ignoreCase = true) || it.tvgId.contains(query, ignoreCase = true) }
+            .filter {
+                it.name.contains(query, ignoreCase = true) ||
+                    it.group.contains(query, ignoreCase = true) ||
+                    it.tvgId.contains(query, ignoreCase = true)
+            }
             .map(::toSearchResponse)
     }
 
@@ -58,7 +62,11 @@ class M3uPlaylistProvider(
         val channel = ChannelCodec.decode(url) ?: return null
         val document = loadDocument()
         val epg = loadEpg(document.epgUrl)
-        val guideText = if (channel.tvgId.isNotBlank()) EpgXmltv.nowAndNext(channel.tvgId, epg) else ""
+        val guideText = if (channel.tvgId.isNotBlank()) {
+            EpgXmltv.nowAndNext(channel.tvgId, epg)
+        } else {
+            ""
+        }
         val plot = buildString {
             append("Group: ").append(channel.group)
             if (channel.tvgId.isNotBlank()) append("\nEPG ID: ").append(channel.tvgId)
@@ -110,7 +118,9 @@ class M3uPlaylistProvider(
         if (cached != null && now - playlistCacheAt < PLAYLIST_CACHE_MS) return cached
         val text = app.get(playlist.url, cacheTime = 0).text
         require(text.isNotBlank()) { "Playlist returned an empty response" }
-        require(text.contains("#EXTINF", ignoreCase = true)) { "The URL did not return a recognizable M3U playlist" }
+        require(text.contains("#EXTINF", ignoreCase = true)) {
+            "The URL did not return a recognizable M3U playlist"
+        }
         val parsed = M3uParser.parse(text, playlist.url)
         require(parsed.channels.isNotEmpty()) { "No channels were found in this playlist" }
         playlistCache = parsed
@@ -139,7 +149,7 @@ class M3uPlaylistProvider(
     }
 }
 
-
+/** Temporary provider shown when no playlist is enabled yet. */
 class M3uPlaylistSetupProvider : MainAPI() {
     override var name = "M3U Playlist Player - Setup"
     override var mainUrl = "NONE"
@@ -148,55 +158,17 @@ class M3uPlaylistSetupProvider : MainAPI() {
     override val supportedTypes = setOf(TvType.Live)
     override val hasMainPage = true
     override val hasQuickSearch = false
-
     override val mainPage = mainPageOf("setup" to "Setup")
 
     override suspend fun getMainPage(
         page: Int,
-        request: MainPageRequest
+        request: MainPageRequest,
     ): HomePageResponse {
         return newHomePageResponse(
-            listOf(
-                HomePageList("Playlist Setup", emptyList(), false)
-            ),
-            false
+            listOf(HomePageList("Playlist Setup", emptyList(), false)),
+            false,
         )
     }
 
-    override suspend fun search(query: String): List<SearchResponse> {
-        return emptyList()
-    }
-}
-
-
-class M3uPlaylistSetupProvider : MainAPI() {
-    override var name = "M3U Playlist Player - Setup"
-    override var mainUrl = "NONE"
-    override var lang = "en"
-
-    override val supportedTypes = setOf(TvType.Live)
-    override val hasMainPage = true
-    override val hasQuickSearch = false
-
-    override val mainPage = mainPageOf("setup" to "Setup")
-
-    override suspend fun getMainPage(
-        page: Int,
-        request: MainPageRequest
-    ): HomePageResponse {
-        return newHomePageResponse(
-            listOf(
-                HomePageList(
-                    "Playlist Setup",
-                    emptyList(),
-                    false
-                )
-            ),
-            false
-        )
-    }
-
-    override suspend fun search(query: String): List<SearchResponse> {
-        return emptyList()
-    }
+    override suspend fun search(query: String): List<SearchResponse> = emptyList()
 }
