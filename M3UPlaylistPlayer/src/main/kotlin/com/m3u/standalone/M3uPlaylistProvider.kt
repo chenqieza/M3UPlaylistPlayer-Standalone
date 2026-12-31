@@ -167,3 +167,36 @@ class M3uPlaylistSetupProvider : MainAPI() {
         return emptyList()
     }
 }
+
+
+class M3uPlaylistSetupProvider : MainAPI() {
+    override var name = "M3U Playlist Player - Setup"
+    override var mainUrl = "NONE"
+    override var lang = "en"
+
+    override val supportedTypes = setOf(TvType.Live)
+    override val hasMainPage = true
+    override val hasQuickSearch = false
+
+    override val mainPage = mainPageOf("setup" to "Setup")
+
+    override suspend fun getMainPage(
+        page: Int,
+        request: MainPageRequest
+    ): HomePageResponse {
+        return newHomePageResponse(
+            listOf(
+                HomePageList(
+                    "Playlist Setup",
+                    emptyList(),
+                    false
+                )
+            ),
+            false
+        )
+    }
+
+    override suspend fun search(query: String): List<SearchResponse> {
+        return emptyList()
+    }
+}
