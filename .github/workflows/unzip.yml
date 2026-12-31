@@ -1,3 +1,4 @@
+
 name: Extract Project ZIP
 
 on:
@@ -9,21 +10,26 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Extract project ZIP
         run: |
           mkdir extracted
           unzip -q M3UPlaylistPlayer-Standalone-source.zip -d extracted
+
           cp -R extracted/M3UPlaylistPlayer-Standalone/. .
+
+          rm -f .github/workflows/build.yml
           rm -rf extracted
 
-      - name: Save project structure
+      - name: Commit extracted project
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
           git diff --cached --quiet || git commit -m "Extract standalone project"
           git push
