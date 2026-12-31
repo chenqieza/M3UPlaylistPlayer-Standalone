@@ -1,3 +1,4 @@
+
 import com.android.build.gradle.BaseExtension
 import com.lagradost.cloudstream3.gradle.CloudstreamExtension
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -36,7 +37,10 @@ subprojects {
     apply(plugin = "com.lagradost.cloudstream3.gradle")
 
     cloudstream {
-        setRepo(System.getenv("GITHUB_REPOSITORY") ?: "https://github.com/yourname/M3UPlaylistPlayer-Standalone")
+        setRepo(
+            System.getenv("GITHUB_REPOSITORY")
+                ?: "https://github.com/chenqieza/M3UPlaylistPlayer-Standalone"
+        )
     }
 
     android {
@@ -63,8 +67,15 @@ subprojects {
     }
 
     dependencies {
+        val cloudstream by configurations
         val implementation by configurations
+
+        // CloudStream application API
+        cloudstream("com.github.recloudstream.cloudstream:-SNAPSHOT")
+
+        // CloudStream plugin library
         implementation("com.github.recloudstream.cloudstream:library:-SNAPSHOT")
+
         implementation(kotlin("stdlib"))
         implementation("com.github.Blatzar:NiceHttp:0.4.11")
     }
